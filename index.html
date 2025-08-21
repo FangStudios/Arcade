@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini Arcade</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Mini Arcade</h1>
+    <p>What would you like to do?</p>
+
+    <div class="button-group">
+      <button onclick="guessingGame()">Guessing Game</button>
+      <button onclick="consultOracle()">Consult the Oracle</button>
+      <button onclick="bnh()">Bear, Ninja, Hunter</button>
+    </div>
+  </div>
+
+  <script>
+    function guessingGame() {
+      const userGuess = prompt('Enter a number between 1 and 10');
+      const randomNumber = Math.floor(Math.random() * 10) + 1;
+
+      if (parseInt(userGuess) === randomNumber) {
+        alert('🎉 Correct! The number was ' + randomNumber);
+      } else {
+        alert('❌ Sorry, the number was ' + randomNumber);
+      }
+    }
+
+    function consultOracle() {
+      const question = prompt('The Oracle awaits your question...');
+      const answers = [
+        "Yes, certainly.",
+        "No, not at all.",
+        "The future is unclear.",
+        "Ask again later.",
+        "It is destined to be.",
+        "I would not count on it."
+      ];
+      const response = answers[Math.floor(Math.random() * answers.length)];
+      alert("🔮 The Oracle says: " + response);
+    }
+
+    function bnh() {
+      let playerName = prompt('Enter your name to play Bear, Ninja, Hunter:');
+      const choices = ["Bear", "Ninja", "Hunter"];
+      const playerChoice = prompt("Choose Bear, Ninja, or Hunter:");
+      const computerChoice = choices[Math.floor(Math.random() * choices.length)];
+
+      let result = "";
+      if (playerChoice === computerChoice) {
+        result = "It's a tie!";
+      } else if (
+        (playerChoice === "Bear" && computerChoice === "Ninja") ||
+        (playerChoice === "Ninja" && computerChoice === "Hunter") ||
+        (playerChoice === "Hunter" && computerChoice === "Bear")
+      ) {
+        result = playerName + " wins! 🎉";
+      } else {
+        result = "Computer wins! ❌";
+      }
+
+      alert(playerName + " chose " + playerChoice + 
+            "\nComputer chose " + computerChoice + 
+            "\n" + result);
+    }
+  </script>
+</body>
+</html>
